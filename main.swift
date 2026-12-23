@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "DS4KeyMapper"
+        window.title = "DS4Mac"
         window.contentViewController = hosting
         window.center()
         window.delegate = self

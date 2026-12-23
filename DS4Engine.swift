@@ -207,7 +207,26 @@ final class DS4Engine: ObservableObject {
     }
 
     init() {
-        let loaded = DS4Engine.loadConfigFromDisk() ?? AppConfig.defaultConfig()
+        var loaded = DS4Engine.loadConfigFromDisk() ?? AppConfig.defaultConfig()
+        var addedMissingPreset = false
+        if !loaded.profiles.contains(where: { $0.name.lowercased().contains("cyber sleuth") }) {
+            let cs = MapperProfile.digimonCyberSleuthPreset()
+            let insertIdx = max(0, loaded.profiles.count - 1)
+            loaded.profiles.insert(cs, at: insertIdx)
+            addedMissingPreset = true
+        }
+        if !loaded.profiles.contains(where: { $0.name.lowercased().contains("senran") }) {
+            let senran = MapperProfile.senranKaguraPreset()
+            let insertIdx = max(0, loaded.profiles.count - 1)
+            loaded.profiles.insert(senran, at: insertIdx)
+            addedMissingPreset = true
+        }
+        if !loaded.profiles.contains(where: { $0.name.lowercased().contains("mitsurugi") }) {
+            let mitsurugi = MapperProfile.mitsurugiPreset()
+            let insertIdx = max(0, loaded.profiles.count - 1)
+            loaded.profiles.insert(mitsurugi, at: insertIdx)
+            addedMissingPreset = true
+        }
         self.config = loaded
         let prof = loaded.profiles.first(where: { $0.id == loaded.activeProfileID }) ?? loaded.profiles[0]
         self.snapshot = PollSnapshot(
@@ -218,6 +237,9 @@ final class DS4Engine: ObservableObject {
             onlyInGameApps: loaded.onlyInGameApps,
             shouldEmitNow: false
         )
+        if addedMissingPreset {
+            saveConfig()
+        }
 
         hidBatteryReader.onUpdate = { [weak self] reading in
             DispatchQueue.main.async {
@@ -276,8 +298,24 @@ final class DS4Engine: ObservableObject {
     }
 
     func resetActiveToDigimonPreset() {
+        applyPreset(MapperProfile.digimonPreset())
+    }
+
+    func resetActiveToDigimonCyberSleuthPreset() {
+        applyPreset(MapperProfile.digimonCyberSleuthPreset())
+    }
+
+    func resetActiveToSenranKaguraPreset() {
+        applyPreset(MapperProfile.senranKaguraPreset())
+    }
+
+    func resetActiveToMitsurugiPreset() {
+        applyPreset(MapperProfile.mitsurugiPreset())
+    }
+
+    private func applyPreset(_ preset: MapperProfile) {
         releaseAllOutputs()
-        var prof = MapperProfile.digimonPreset()
+        var prof = preset
         prof.id = activeProfile.id
         prof.name = activeProfile.name
         activeProfile = prof
@@ -438,7 +476,7 @@ final class DS4Engine: ObservableObject {
         let isGameApp: Bool = {
             let lowName = name.lowercased()
             let lowBundle = bundle.lowercased()
-            let keywords = ["wine", "digimon", "gamehub", "gamemac", "crossover", "whisky", "steam", "d3d"]
+            let keywords = ["wine", "digimon", "cybersleuth", "digister", "senran", "skburst", "mitsurugi", "kamui", "gamehub", "gamemac", "crossover", "whisky", "steam", "d3d"]
             return keywords.contains { lowName.contains($0) || lowBundle.contains($0) }
         }()
 

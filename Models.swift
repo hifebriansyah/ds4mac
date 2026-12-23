@@ -208,6 +208,153 @@ struct MapperProfile: Codable, Identifiable, Equatable {
         )
     }
 
+    static func digimonCyberSleuthPreset() -> MapperProfile {
+        var map: [String: OutputBinding] = [:]
+        // Left Stick -> WASD
+        map[DS4Input.lsUp.rawValue] = .key(UInt16(kVK_ANSI_W))
+        map[DS4Input.lsDown.rawValue] = .key(UInt16(kVK_ANSI_S))
+        map[DS4Input.lsLeft.rawValue] = .key(UInt16(kVK_ANSI_A))
+        map[DS4Input.lsRight.rawValue] = .key(UInt16(kVK_ANSI_D))
+
+        // Face Buttons (Digimon Story Cyber Sleuth: Complete Edition PC defaults)
+        map[DS4Input.cross.rawValue] = .key(UInt16(kVK_Return))          // A: Confirm / Interact
+        map[DS4Input.circle.rawValue] = .key(UInt16(kVK_Delete))         // B: Cancel / Back (Backspace)
+        map[DS4Input.square.rawValue] = .key(UInt16(kVK_ANSI_C))         // X: Action / Sub-menu
+        map[DS4Input.triangle.rawValue] = .key(UInt16(kVK_ANSI_V))       // Y: Digivice Menu / Save
+
+        // Shoulders & Triggers (PS Vita port: LB=Q, RB=E; mirror triggers to Q/E)
+        map[DS4Input.l1.rawValue] = .key(UInt16(kVK_ANSI_Q))             // LB: Prev Tab
+        map[DS4Input.r1.rawValue] = .key(UInt16(kVK_ANSI_E))             // RB: Next Tab
+        map[DS4Input.l2.rawValue] = .key(UInt16(kVK_ANSI_Q))             // LT -> LB mirror
+        map[DS4Input.r2.rawValue] = .key(UInt16(kVK_ANSI_E))             // RT -> RB mirror
+
+        // D-Pad -> Arrow Keys (menu navigation)
+        map[DS4Input.dpadUp.rawValue] = .key(UInt16(kVK_UpArrow))
+        map[DS4Input.dpadDown.rawValue] = .key(UInt16(kVK_DownArrow))
+        map[DS4Input.dpadLeft.rawValue] = .key(UInt16(kVK_LeftArrow))
+        map[DS4Input.dpadRight.rawValue] = .key(UInt16(kVK_RightArrow))
+
+        // Right Stick -> Camera / Model Viewer (T G F H)
+        map[DS4Input.rsUp.rawValue] = .key(UInt16(kVK_ANSI_T))
+        map[DS4Input.rsDown.rawValue] = .key(UInt16(kVK_ANSI_G))
+        map[DS4Input.rsLeft.rawValue] = .key(UInt16(kVK_ANSI_F))
+        map[DS4Input.rsRight.rawValue] = .key(UInt16(kVK_ANSI_H))
+
+        // Center & Stick Clicks
+        map[DS4Input.l3.rawValue] = .key(UInt16(kVK_Space))              // Confirm alt
+        map[DS4Input.r3.rawValue] = .key(UInt16(kVK_ANSI_N))             // Camera Reset
+        map[DS4Input.options.rawValue] = .key(UInt16(kVK_RightControl))  // Start
+        map[DS4Input.share.rawValue] = .key(UInt16(kVK_Control))         // Select / Options (Left Ctrl)
+        map[DS4Input.touchpad.rawValue] = .key(UInt16(kVK_Control))      // Select / Options (Touchpad)
+
+        return MapperProfile(
+            name: "Digimon Story Cyber Sleuth",
+            bindings: map,
+            rightStickMode: .keyboard,
+            deadzone: 0.28,
+            mouseSensitivity: 14.0,
+            invertMouseY: false
+        )
+    }
+
+    static func senranKaguraPreset() -> MapperProfile {
+        var map: [String: OutputBinding] = [:]
+        // Left Stick -> WASD
+        map[DS4Input.lsUp.rawValue] = .key(UInt16(kVK_ANSI_W))
+        map[DS4Input.lsDown.rawValue] = .key(UInt16(kVK_ANSI_S))
+        map[DS4Input.lsLeft.rawValue] = .key(UInt16(kVK_ANSI_A))
+        map[DS4Input.lsRight.rawValue] = .key(UInt16(kVK_ANSI_D))
+
+        // Face Buttons (verified SKBurstReNewal.exe DirectInput defaults)
+        map[DS4Input.cross.rawValue] = .key(UInt16(kVK_ANSI_K))       // Jump / Confirm
+        map[DS4Input.circle.rawValue] = .key(UInt16(kVK_ANSI_L))      // Dash / Cancel
+        map[DS4Input.square.rawValue] = .key(UInt16(kVK_ANSI_I))      // Light Attack
+        map[DS4Input.triangle.rawValue] = .key(UInt16(kVK_ANSI_O))    // Strong Attack
+
+        // Shoulders & Triggers
+        map[DS4Input.l1.rawValue] = .key(UInt16(kVK_ANSI_Q))          // Guard / LB
+        map[DS4Input.r1.rawValue] = .key(UInt16(kVK_ANSI_R))          // Secret Ninja Art / RB
+        map[DS4Input.l2.rawValue] = .key(UInt16(kVK_ANSI_1))          // Shinobi Transform / LT
+        map[DS4Input.r2.rawValue] = .key(UInt16(kVK_ANSI_4))          // Parry / Frantic / RT
+
+        // D-Pad -> Arrow Keys
+        map[DS4Input.dpadUp.rawValue] = .key(UInt16(kVK_UpArrow))
+        map[DS4Input.dpadDown.rawValue] = .key(UInt16(kVK_DownArrow))
+        map[DS4Input.dpadLeft.rawValue] = .key(UInt16(kVK_LeftArrow))
+        map[DS4Input.dpadRight.rawValue] = .key(UInt16(kVK_RightArrow))
+
+        // Right Stick -> Camera (Numpad 8 / 5 / 4 / 6)
+        map[DS4Input.rsUp.rawValue] = .key(UInt16(kVK_ANSI_Keypad8))
+        map[DS4Input.rsDown.rawValue] = .key(UInt16(kVK_ANSI_Keypad5))
+        map[DS4Input.rsLeft.rawValue] = .key(UInt16(kVK_ANSI_Keypad4))
+        map[DS4Input.rsRight.rawValue] = .key(UInt16(kVK_ANSI_Keypad6))
+
+        // Stick Clicks & Center
+        map[DS4Input.l3.rawValue] = .key(UInt16(kVK_ANSI_X))          // Reset Camera / L Push
+        map[DS4Input.r3.rawValue] = .key(UInt16(kVK_ANSI_Keypad2))    // Lock-On / R Push
+        map[DS4Input.options.rawValue] = .key(UInt16(kVK_Tab))        // Start / Pause
+        map[DS4Input.share.rawValue] = .key(UInt16(kVK_ANSI_H))       // Select
+        map[DS4Input.touchpad.rawValue] = .key(UInt16(kVK_ANSI_H))    // Select (Touchpad)
+
+        return MapperProfile(
+            name: "Senran Kagura Burst Re:Newal",
+            bindings: map,
+            rightStickMode: .keyboard,
+            deadzone: 0.28,
+            mouseSensitivity: 14.0,
+            invertMouseY: false
+        )
+    }
+
+    static func mitsurugiPreset() -> MapperProfile {
+        var map: [String: OutputBinding] = [:]
+        // Left Stick -> Move (verified mitsurugi.exe STANDARD preset)
+        map[DS4Input.lsUp.rawValue] = .key(UInt16(kVK_ANSI_W))
+        map[DS4Input.lsDown.rawValue] = .key(UInt16(kVK_ANSI_S))
+        map[DS4Input.lsLeft.rawValue] = .key(UInt16(kVK_ANSI_A))
+        map[DS4Input.lsRight.rawValue] = .key(UInt16(kVK_ANSI_D))
+
+        // Face Buttons (verified mitsurugi.exe STANDARD preset)
+        map[DS4Input.cross.rawValue] = .key(UInt16(kVK_ANSI_K))          // A: Jump
+        map[DS4Input.circle.rawValue] = .key(UInt16(kVK_ANSI_L))         // B: Holy Techniques
+        map[DS4Input.square.rawValue] = .key(UInt16(kVK_ANSI_J))         // X: Hand-to-hand
+        map[DS4Input.triangle.rawValue] = .key(UInt16(kVK_ANSI_I))       // Y: Zangeki (Sword)
+
+        // Shoulders & Triggers (verified mitsurugi.exe STANDARD preset)
+        map[DS4Input.l1.rawValue] = .key(UInt16(kVK_ANSI_N))             // SL: Switch / Lock-On
+        map[DS4Input.r1.rawValue] = .key(UInt16(kVK_Space))              // SR: Release
+        map[DS4Input.l2.rawValue] = .key(UInt16(kVK_Shift))              // TL: Guard / Evade (Left Shift)
+        map[DS4Input.r2.rawValue] = .key(UInt16(kVK_RightShift))         // TR: Zanshin (Right Shift)
+
+        // D-Pad -> WASD (menus in STANDARD preset navigate with WASD)
+        map[DS4Input.dpadUp.rawValue] = .key(UInt16(kVK_ANSI_W))
+        map[DS4Input.dpadDown.rawValue] = .key(UInt16(kVK_ANSI_S))
+        map[DS4Input.dpadLeft.rawValue] = .key(UInt16(kVK_ANSI_A))
+        map[DS4Input.dpadRight.rawValue] = .key(UInt16(kVK_ANSI_D))
+
+        // Right Stick -> Camera (verified mitsurugi.exe STANDARD preset: Z/X/Q/E)
+        map[DS4Input.rsUp.rawValue] = .key(UInt16(kVK_ANSI_Z))           // Camera Up
+        map[DS4Input.rsDown.rawValue] = .key(UInt16(kVK_ANSI_X))         // Camera Down
+        map[DS4Input.rsLeft.rawValue] = .key(UInt16(kVK_ANSI_Q))         // Camera Left
+        map[DS4Input.rsRight.rawValue] = .key(UInt16(kVK_ANSI_E))        // Camera Right
+
+        // Stick Clicks & Center
+        map[DS4Input.l3.rawValue] = .key(UInt16(kVK_ANSI_O))             // Dash (L3)
+        map[DS4Input.r3.rawValue] = .key(UInt16(kVK_ANSI_C))             // Camera Reset (R3)
+        map[DS4Input.options.rawValue] = .key(UInt16(kVK_Return))        // Start / Pause / Menu Confirm
+        map[DS4Input.share.rawValue] = .key(UInt16(kVK_Escape))          // Menu Cancel (Esc)
+        map[DS4Input.touchpad.rawValue] = .key(UInt16(kVK_ANSI_M))       // Back (M)
+
+        return MapperProfile(
+            name: "Mitsurugi Kamui Hikae",
+            bindings: map,
+            rightStickMode: .keyboard,
+            deadzone: 0.28,
+            mouseSensitivity: 14.0,
+            invertMouseY: false
+        )
+    }
+
     static func blankPreset(name: String = "Custom Profile") -> MapperProfile {
         MapperProfile(name: name, bindings: [:], rightStickMode: .keyboard)
     }
@@ -220,8 +367,11 @@ struct AppConfig: Codable {
 
     static func defaultConfig() -> AppConfig {
         let digimon = MapperProfile.digimonPreset()
+        let cyberSleuth = MapperProfile.digimonCyberSleuthPreset()
+        let senran = MapperProfile.senranKaguraPreset()
+        let mitsurugi = MapperProfile.mitsurugiPreset()
         let custom = MapperProfile.blankPreset(name: "Custom")
-        return AppConfig(profiles: [digimon, custom], activeProfileID: digimon.id, onlyInGameApps: false)
+        return AppConfig(profiles: [digimon, cyberSleuth, senran, mitsurugi, custom], activeProfileID: mitsurugi.id, onlyInGameApps: false)
     }
 }
 

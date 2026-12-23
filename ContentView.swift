@@ -107,7 +107,7 @@ struct ContentView: View {
                 .foregroundColor(engine.connectedControllerName != nil ? .green : .secondary)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("DS4KeyMapper")
+                Text("DS4Mac")
                     .font(.headline)
                 HStack(spacing: 6) {
                     Circle()
@@ -261,6 +261,15 @@ struct ContentView: View {
                     Button("Load Digimon World: Next Order Preset") {
                         engine.resetActiveToDigimonPreset()
                     }
+                    Button("Load Digimon Story Cyber Sleuth Preset") {
+                        engine.resetActiveToDigimonCyberSleuthPreset()
+                    }
+                    Button("Load Senran Kagura Burst Re:Newal Preset") {
+                        engine.resetActiveToSenranKaguraPreset()
+                    }
+                    Button("Load Mitsurugi Kamui Hikae Preset") {
+                        engine.resetActiveToMitsurugiPreset()
+                    }
                     Divider()
                     Button("Clear All Bindings", role: .destructive) {
                         engine.clearAllBindings()
@@ -275,7 +284,7 @@ struct ContentView: View {
                     set: { engine.setOnlyInGameApps($0) }
                 ))
                 .font(.caption)
-                .help("When checked, keys are only sent while GameHub / Wine / Digimon is focused. Uncheck to work in any app.")
+                .help("When checked, keys are only sent while GameHub / Wine / Digimon / Senran Kagura is focused. Uncheck to work in any app.")
 
                 Divider().frame(height: 14)
 

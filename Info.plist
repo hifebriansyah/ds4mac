@@ -11,9 +11,11 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>DS4KeyMapper</string>
+    <string>DS4Mac</string>
     <key>CFBundleDisplayName</key>
-    <string>DS4KeyMapper</string>
+    <string>DS4Mac</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
