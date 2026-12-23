@@ -2,13 +2,30 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-APP="$DIR/DS4KeyMapper.app"
+APP="$DIR/DS4Mac.app"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$DIR/Info.plist" "$APP/Contents/Info.plist"
+cp "$DIR/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
-swiftc -O \
+# Some Command Line Tools updates leave an old module.modulemap next to
+# bridging.modulemap. Both define SwiftBridging, which stops the compiler, so
+# hide the old file from this build.
+FLAGS=()
+SWIFT_INCLUDE="$(xcode-select -p)/usr/include/swift"
+if [[ -f "$SWIFT_INCLUDE/module.modulemap" && -f "$SWIFT_INCLUDE/bridging.modulemap" ]]; then
+  TMP="$(mktemp -d)"
+  trap 'rm -rf "$TMP"' EXIT
+  : > "$TMP/empty.modulemap"
+  cat > "$TMP/overlay.yaml" <<YAML
+{"version": 0, "roots": [{"type": "file", "name": "$SWIFT_INCLUDE/module.modulemap",
+  "external-contents": "$TMP/empty.modulemap"}]}
+YAML
+  FLAGS=(-vfsoverlay "$TMP/overlay.yaml" -Xcc -ivfsoverlay -Xcc "$TMP/overlay.yaml")
+fi
+
+swiftc -O ${FLAGS[@]+"${FLAGS[@]}"} \
   -framework SwiftUI \
   -framework AppKit \
   -framework GameController \
@@ -22,14 +39,17 @@ swiftc -O \
   "$DIR/main.swift" \
   -o "$APP/Contents/MacOS/DS4KeyMapper"
 
-codesign --force --deep --sign - "$APP"
+# Stable designated requirement (bundle id, not cdhash) so macOS keeps the
+# Accessibility grant across rebuilds.
+codesign --force --deep --sign - --identifier com.shiki.ds4keymapper \
+  -r='designated => identifier "com.shiki.ds4keymapper"' "$APP"
 echo "Built: $APP"
 
 if [[ "${1:-}" == "--install" ]]; then
   pkill -x DS4KeyMapper 2>/dev/null || true
   sleep 0.3
-  rm -rf /Applications/DS4KeyMapper.app
-  cp -R "$APP" /Applications/DS4KeyMapper.app
-  echo "Installed: /Applications/DS4KeyMapper.app"
-  open /Applications/DS4KeyMapper.app
+  rm -rf /Applications/DS4Mac.app
+  cp -R "$APP" /Applications/DS4Mac.app
+  echo "Installed: /Applications/DS4Mac.app"
+  open /Applications/DS4Mac.app
 fi
