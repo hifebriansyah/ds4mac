@@ -13,9 +13,11 @@ Xiaomi remote.
 - The right stick can press keys or move the mouse, with its own sensitivity and
   an option to invert the Y axis. The stick deadzone is adjustable.
 - Profiles, with presets for Digimon World: Next Order, Digimon Story Cyber
-  Sleuth, Senran Kagura Burst Re:Newal and Mitsurugi Kamui Hikae.
+  Sleuth, Senran Kagura Burst Re:Newal, Mitsurugi Kamui Hikae and
+  [fplay](https://github.com/hifebriansyah/fplay) (PS1 and PSP in the browser).
 - "Only in Game / Wine" sends keys only while one of those games, Wine, CrossOver,
-  Whisky, GameHub or Steam is in front.
+  Whisky, GameHub or Steam is in front. Turn it off for fplay, which runs in a
+  browser.
 - Keys pause while the DS4Mac window is in front. Closing the window keeps the
   mapping running. Pause it or quit from the menu bar.
 

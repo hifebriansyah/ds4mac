@@ -270,6 +270,9 @@ struct ContentView: View {
                     Button("Load Mitsurugi Kamui Hikae Preset") {
                         engine.resetActiveToMitsurugiPreset()
                     }
+                    Button("Load fplay Preset") {
+                        engine.resetActiveToFplayPreset()
+                    }
                     Divider()
                     Button("Clear All Bindings", role: .destructive) {
                         engine.clearAllBindings()

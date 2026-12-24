@@ -355,6 +355,53 @@ struct MapperProfile: Codable, Identifiable, Equatable {
         )
     }
 
+    /// fplay, the PS1 and PSP emulator in the browser. Keys are EmulatorJS's defaults.
+    static func fplayPreset() -> MapperProfile {
+        var map: [String: OutputBinding] = [:]
+        // Left Stick -> fplay's stick keys
+        map[DS4Input.lsUp.rawValue] = .key(UInt16(kVK_ANSI_T))
+        map[DS4Input.lsDown.rawValue] = .key(UInt16(kVK_ANSI_G))
+        map[DS4Input.lsLeft.rawValue] = .key(UInt16(kVK_ANSI_F))
+        map[DS4Input.lsRight.rawValue] = .key(UInt16(kVK_ANSI_H))
+
+        // Face Buttons, each to the same button in the game
+        map[DS4Input.cross.rawValue] = .key(UInt16(kVK_ANSI_X))
+        map[DS4Input.circle.rawValue] = .key(UInt16(kVK_ANSI_Z))
+        map[DS4Input.square.rawValue] = .key(UInt16(kVK_ANSI_S))
+        map[DS4Input.triangle.rawValue] = .key(UInt16(kVK_ANSI_A))
+
+        // Shoulders & Triggers
+        map[DS4Input.l1.rawValue] = .key(UInt16(kVK_ANSI_Q))
+        map[DS4Input.r1.rawValue] = .key(UInt16(kVK_ANSI_E))
+        map[DS4Input.l2.rawValue] = .key(UInt16(kVK_Tab))
+        map[DS4Input.r2.rawValue] = .key(UInt16(kVK_ANSI_R))
+
+        // D-Pad
+        map[DS4Input.dpadUp.rawValue] = .key(UInt16(kVK_UpArrow))
+        map[DS4Input.dpadDown.rawValue] = .key(UInt16(kVK_DownArrow))
+        map[DS4Input.dpadLeft.rawValue] = .key(UInt16(kVK_LeftArrow))
+        map[DS4Input.dpadRight.rawValue] = .key(UInt16(kVK_RightArrow))
+
+        // Right Stick
+        map[DS4Input.rsUp.rawValue] = .key(UInt16(kVK_ANSI_I))
+        map[DS4Input.rsDown.rawValue] = .key(UInt16(kVK_ANSI_K))
+        map[DS4Input.rsLeft.rawValue] = .key(UInt16(kVK_ANSI_J))
+        map[DS4Input.rsRight.rawValue] = .key(UInt16(kVK_ANSI_L))
+
+        // Center. fplay has no keys for L3, R3 and the touchpad
+        map[DS4Input.options.rawValue] = .key(UInt16(kVK_Return))  // Start
+        map[DS4Input.share.rawValue] = .key(UInt16(kVK_ANSI_V))    // Select
+
+        return MapperProfile(
+            name: "fplay",
+            bindings: map,
+            rightStickMode: .keyboard,
+            deadzone: 0.28,
+            mouseSensitivity: 14.0,
+            invertMouseY: false
+        )
+    }
+
     static func blankPreset(name: String = "Custom Profile") -> MapperProfile {
         MapperProfile(name: name, bindings: [:], rightStickMode: .keyboard)
     }
@@ -370,8 +417,9 @@ struct AppConfig: Codable {
         let cyberSleuth = MapperProfile.digimonCyberSleuthPreset()
         let senran = MapperProfile.senranKaguraPreset()
         let mitsurugi = MapperProfile.mitsurugiPreset()
+        let fplay = MapperProfile.fplayPreset()
         let custom = MapperProfile.blankPreset(name: "Custom")
-        return AppConfig(profiles: [digimon, cyberSleuth, senran, mitsurugi, custom], activeProfileID: mitsurugi.id, onlyInGameApps: false)
+        return AppConfig(profiles: [digimon, cyberSleuth, senran, mitsurugi, fplay, custom], activeProfileID: mitsurugi.id, onlyInGameApps: false)
     }
 }
 

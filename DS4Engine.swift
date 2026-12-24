@@ -227,6 +227,12 @@ final class DS4Engine: ObservableObject {
             loaded.profiles.insert(mitsurugi, at: insertIdx)
             addedMissingPreset = true
         }
+        if !loaded.profiles.contains(where: { $0.name.lowercased().contains("fplay") }) {
+            let fplay = MapperProfile.fplayPreset()
+            let insertIdx = max(0, loaded.profiles.count - 1)
+            loaded.profiles.insert(fplay, at: insertIdx)
+            addedMissingPreset = true
+        }
         self.config = loaded
         let prof = loaded.profiles.first(where: { $0.id == loaded.activeProfileID }) ?? loaded.profiles[0]
         self.snapshot = PollSnapshot(
@@ -311,6 +317,10 @@ final class DS4Engine: ObservableObject {
 
     func resetActiveToMitsurugiPreset() {
         applyPreset(MapperProfile.mitsurugiPreset())
+    }
+
+    func resetActiveToFplayPreset() {
+        applyPreset(MapperProfile.fplayPreset())
     }
 
     private func applyPreset(_ preset: MapperProfile) {
